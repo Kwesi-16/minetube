@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MineTube - Mining Investment</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: #1a1a1a;
+            padding-bottom: 70px;
+        }
+
+        /* Login Page */
+        .login-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-box {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-icon {
+            font-size: 60px;
+            display: block;
+        }
+
+        .logo h1 {
+            color: #1e3c72;
+            margin: 10px 0 5px;
+            font-size: 32px;
+        }
+
+        .logo p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .login-box h2 {
+            color: #333;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        .login-input:focus {
+            border-color: #1e3c72;
+            outline: none;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 16px;
+            background: #1e3c72;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .switch-text {
+            text-align: center;
+            margin-top: 25px;
+            color: #666;
+        }
+
+        .switch-text span {
+            color: #1e3c72;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Mining Header */
+        .mining-header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.pexels.com/photos/257558/pexels-photo-257558.jpeg?auto=compress&cs=tinysrgb&w=1200');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .top-bar {
+            background: transparent;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .credit {
+            color: #ffd700;
+        }
+
+        .header-content {
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .header-content h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header-content p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* Content */
+        .content {
+            padding: 15px;
+            background: #f5f7fa;
+            min-height: calc(100vh - 300px);
+            border-radius: 20px 20px 0 0;
+            margin-top: -20px;
+            position: relative;
+            z-index: 3;
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .page-title {
+            color: #1e3c72;
+            margin-bottom: 20px;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Wallet Card */
+        .wallet-card {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+
+        .amount {
+            font-size: 32px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .network-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .network-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+        }
+
+        .network-btn.mtn { background: #ffcc00; color: black; }
+        .network-btn.telecel { background: #ed1c24; }
+        .network-btn.airtel { background: #ff6600; }
+
+        /* Internship */
+        .internship {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #1e3c72;
+        }
+
+        .date {
+            font-size: 13px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        /* Earnings */
+        .earnings-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #1e3c72;
+            font-weight: bold;
+            margin: 20px 0 10px;
+            font-size: 18px;
+        }
+
+        .invite {
+            color: #1e3c72;
+            font-size: 14px;
+            cursor: pointer;
+            background: rgba(30,60,114,0.1);
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+
+        .earnings-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .earning-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .earning-item .value {
+            color: #1e3c72;
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: 5px;
+        }
+
+        /* Team Income */
+        .team-income {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .income-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .income-row.total {
+            font-weight: bold;
+            color: #1e3c72;
+        }
+
+        .security-deposit {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .product-card h3 {
+            padding: 12px 10px 5px;
+            color: #333;
+        }
+
+        .product-card .price {
+            color: #1e3c72;
+            font-weight: bold;
+            font-size: 18px;
+            padding: 0 10px;
+        }
+
+        .daily-return {
+            color: #28a745;
+            font-size: 13px;
+            padding: 5px 10px;
+        }
+
+        .duration {
+            color: #666;
+            font-size: 11px;
+            padding: 0 10px 10px;
+        }
+
+        .invest-btn {
+            width: 100%;
+            background: #1e3c72;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .info-text {
+            color: #1e3c72;
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: bold;
+            background: rgba(30,60,114,0.1);
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        /* Team Page */
+        .team-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-card .stat-value {
+            color: #1e3c72;
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        .referral-section {
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+        }
+
+        .referral-icon {
+            font-size: 40px;
+        }
+
+        .referral-section h3 {
+            color: #1e3c72;
+        }
+
+        .referral-section p {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .arrow {
+            margin-left: auto;
+            font-size: 20px;
+            color: #1e3c72;
+        }
+
+        /* Lucky Wheel */
+        .lucky-wheel-container {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .wheel-icon {
+            font-size: 80px;
+            margin-bottom: 15px;
+            animation: spin 10s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .wheel-button {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(243, 156, 18, 0.3);
+            width: 100%;
+        }
+
+        .wheel-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .wheel-timer {
+            color: #e67e22;
+            font-weight: bold;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        .prize-amount {
+            font-size: 24px;
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        /* Mine Page */
+        .profile-header {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .profile-avatar {
+            font-size: 60px;
+            margin-bottom: 10px;
+        }
+
+        .profile-header h2 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .profile-header p {
+            color: #666;
+        }
+
+        .menu-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 12px;
+            color: #999;
+            cursor: pointer;
+        }
+
+        .nav-item.active {
+            color: #1e3c72;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- LOGIN PAGE -->
+    <div id="loginPage" class="login-container">
+        <div class="login-box">
+            <div class="logo">
+                <span class="logo-icon">⛏️</span>
+                <h1>MineTube</h1>
+                <p>Mining Investment Platform</p>
+            </div>
+            
+            <!-- Login Form -->
+            <div id="loginForm">
+                <h2>Welcome Back</h2>
+                
+                <div class="input-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="loginPhone" placeholder="0592902736" class="login-input">
+                </div>
+                
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="********" class="login-input">
+                </div>
+                
+                <button class="login-btn" onclick="login()">Log In</button>
+                
+                <p class="switch-text">
+                    Don't have an account? 
+                    <span onclick="showSignup()">Sign Up</span>
+                </p>
+            </div>
+            
+            <!-- Signup Form -->
+            <div id="signupForm" style="display: none;">
+                <h2>Create Account</h2>
+                
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" id="signupName" placeholder="John Doe" class="login-input">
+                </div>
+                
+                <div class="input-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="signupPhone" placeholder="0592902736" class="login-input">
+                </div>
+                
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="signupPassword" placeholder="********" class="login-input">
+                </div>
+                
+                <div class="input-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="signupConfirm" placeholder="********" class="login-input">
+                </div>
+                
+                <button class="login-btn" onclick="signup()">Sign Up</button>
+                
+                <p class="switch-text">
+                    Already have an account? 
+                    <span onclick="showLogin()">Log In</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN SITE -->
+    <div id="mainSite" style="display: none;">
+        <!-- Mining Header -->
+        <div class="mining-header">
+            <div class="top-bar">
+                <span>MineTube: <span id="userPhoneDisplay">0592902736</span></span>
+                <span class="credit">Credit Score: 0.00</span>
+            </div>
+            <div class="header-content">
+                <h2>Welcome to the Mine</h2>
+                <p>Invest in tools, earn daily returns</p>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="content">
+            <!-- HOME PAGE -->
+            <div id="home" class="page active">
+                <div class="wallet-card">
+                    <div class="wallet-label" id="userNameDisplay">investor</div>
+                    <div class="wallet-balance">
+                        Personal Wallet (GHS)
+                        <div class="amount" id="balance">GHS 10.30</div>
+                    </div>
+                    
+                    <!-- Network Buttons -->
+                    <div class="network-buttons">
+                        <button class="network-btn mtn" onclick="selectNetwork('MTN')">MTN</button>
+                        <button class="network-btn telecel" onclick="selectNetwork('TELECEL')">TELECEL</button>
+                        <button class="network-btn airtel" onclick="selectNetwork('AIRTELTIGO')">AIRTELTIGO</button>
+                    </div>
+                </div>
+                
+                <div class="internship">
+                    <span>⛏️ Mining Contract</span>
+                    <div class="date">Effective Date: 15 Feb, 2026 To 18 Feb, 2026</div>
+                </div>
+                
+                <!-- Earnings -->
+                <div class="earnings-header">
+                    <span>Mining Earnings</span>
+                    <span class="invite" onclick="inviteFriend()">Invite ➔</span>
+                </div>
+                
+                <div class="earnings-grid">
+                    <div class="earning-item">
+                        <div>Yesterday</div>
+                        <div class="value">GHS 0.00</div>
+                    </div>
+                    <div class="earning-item">
+                        <div>Today</div>
+                        <div class="value">GHS 5.00</div>
+                    </div>
+                    <div class="earning-item">
+                        <div>This Week</div>
+                        <div class="value">GHS 5.00</div>
+                    </div>
+                    <div class="earning-item">
+                        <div>This Month</div>
+                        <div class="value">GHS 5.00</div>
+                    </div>
+                </div>
+                
+                <!-- Team Income -->
+                <div class="team-income">
+                    <div class="income-row">
+                        <span>⛏️ Team Mining Income</span>
+                        <span class="value">GHS 0.00</span>
+                    </div>
+                    <div class="income-row">
+                        <span>👥 Referral Commission</span>
+                        <span class="value" id="commissionDisplay">GHS 0.00</span>
+                    </div>
+                    <div class="income-row total">
+                        <span>💰 Total Earnings</span>
+                        <span class="value">GHS 5.00</span>
+                    </div>
+                </div>
+                
+                <div class="security-deposit" onclick="deposit()">
+                    🔒 Security Deposit
+                </div>
+            </div>
+            
+            <!-- PRODUCTS PAGE -->
+            <div id="products" class="page">
+                <h2 class="page-title">
+                    <span>⛏️</span> Mining Tools
+                </h2>
+                <p class="info-text">5% daily returns for 50 days</p>
+                
+                <div class="products-grid">
+                    <!-- Work Gloves -->
+                    <div class="product-card" onclick="buyProduct('Work Gloves', 50, 2.50)">
+                        <img src="https://images.pexels.com/photos/1294899/pexels-photo-1294899.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Work Gloves" class="product-image">
+                        <h3>Work Gloves</h3>
+                        <p class="price">GHS 50</p>
+                        <p class="daily-return">Daily: GHS 2.50</p>
+                        <p class="duration">50 days mining</p>
+                        <button class="invest-btn">Invest Now</button>
+                    </div>
+                    
+                    <!-- Measuring Tape -->
+                    <div class="product-card" onclick="buyProduct('Measuring Tape', 100, 5)">
+                        <img src="https://images.pexels.com/photos/162553/tape-measure-sewing-measuring-tailor-162553.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Measuring Tape" class="product-image">
+                        <h3>Measuring Tape</h3>
+                        <p class="price">GHS 100</p>
+                        <p class="daily-return">Daily: GHS 5.00</p>
+                        <p class="duration">50 days mining</p>
+                        <button class="invest-btn">Invest Now</button>
+                    </div>
+                    
+                    <!-- Hammer -->
+                    <div class="product-card" onclick="buyProduct('Hammer', 150, 7.50)">
+                        <img src="https://images.pexels.com/photos/159850/hammer-tool-construction-tool-159850.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Hammer" class="product-image">
+                        <h3>Hammer</h3>
+                        <p class="price">GHS 150</p>
+                        <p class="daily-return">Daily: GHS 7.50</p>
+                        <p class="duration">50 days mining</p>
+                        <button class="invest-btn">Invest Now</button>
+                    </div>
+                    
+                    <!-- Shovel -->
+                    <div class="product-card" onclick="buyProduct('Shovel', 200, 10)">
+                        <img src="https://images.pexels.com/photos/1431386/pexels-photo-1431386.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Shovel" class="product-image">
+                        <h3>Shovel</h3>
+                        <p class="price">GHS 200</p>
+                        <p class="daily-return">Daily: GHS 10.00</p>
+                        <p class="duration">50 days mining</p>
+                        <button class="invest-btn">Invest Now</button>
+                    </div>
+                    
+                    <!-- Safety Helmet -->
+                    <div class="product-card" onclick="buyProduct('Safety Helmet', 250, 12.50)">
+                        <img src="https://images.pexels.com/photos/159211/headache-helmet-head-protection-159211.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Safety Helmet" class="product-image">
+                        <h3>Safety Helmet</h3>
+                        <p class="price">GHS 250</p>
+                        <p class="daily-return">Daily: GHS 12.50</p>
+                        <p class="duration">50 days mining</p>
+                        <button class="invest-btn">Invest Now</button>
+                    </div>
+                    
+                    <!-- Wheelbarrow -->
+                    <div class="product-card" onclick="buyProduct('Wheelbarrow', 300, 15)">
+                        <img src="https://images.pexels.com/photos/175405/pexels-photo-175405.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Wheelbarrow" class="product-image">
+                        <h3>Wheelbarrow</h3>
+                        <p class="price">GHS 300</p>
+                        <p class="daily-return">Daily: GHS 15.00</p>
+                        <p class="duration">50 days mining</p>
+                        <button class="invest-btn">Invest Now</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- TEAM PAGE -->
+            <div id="team" class="page">
+                <h2 class="page-title">⛏️ My Mining Crew</h2>
+                
+                <div class="team-stats">
+                    <div class="stat-card">
+                        <div>Direct Miners</div>
+                        <div class="stat-value" id="directCount">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div>Crew Earnings</div>
+                        <div class="stat-value" id="crewEarnings">GHS 0.00</div>
+                    </div>
+                </div>
+                
+                <div class="referral-section" onclick="inviteFriend()">
+                    <span class="referral-icon">👥</span>
+                    <div>
+                        <h3>Invite Fellow Miners</h3>
+                        <p>Earn 5% commission on their investments</p>
+                    </div>
+                    <span class="arrow">→</span>
+                </div>
+            </div>
+            
+            <!-- MINE PAGE with Lucky Wheel -->
+            <div id="mine" class="page">
+                <div class="profile-header">
+                    <span class="profile-avatar">⛏️</span>
+                    <h2 id="profileName">John Doe</h2>
+                    <p id="profilePhone">0592902736</p>
+                </div>
+                
+                <!-- Lucky Wheel Section -->
+                <div class="lucky-wheel-container">
+                    <div class="wheel-icon">🎡</div>
+                    <h3>Daily Lucky Wheel</h3>
+                    <p>Spin once every 24 hours to win</p>
+                    <div class="prize-amount">GHS 0.50</div>
+                    <button class="wheel-button" id="spinWheelBtn" onclick="spinWheel()">🎰 SPIN WHEEL</button>
+                    <div id="wheelTimer" class="wheel-timer"></div>
+                </div>
+                
+                <div class="menu-item" onclick="showProfile()">
+                    <span>⛏️ Mining Profile</span>
+                    <span>></span>
+                </div>
+                <div class="menu-item" onclick="showEarnings()">
+                    <span>💰 Mining Earnings</span>
+                    <span>></span>
+                </div>
+                <div class="menu-item" onclick="showBankDetails()">
+                    <span>💳 Payment Details</span>
+                    <span>></span>
+                </div>
+                <div class="menu-item" onclick="showReferrals()">
+                    <span>👥 My Referrals</span>
+                    <span>></span>
+                </div>
+                <div class="menu-item" onclick="logout()" style="color: #e74c3c;">
+                    <span>🚪 Exit Mine</span>
+                    <span>></span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Navigation (4 items - Tasks removed) -->
+        <div class="bottom-nav">
+            <div class="nav-item active" onclick="showPage('home')">⛏️ Home</div>
+            <div class="nav-item" onclick="showPage('products')">🛠️ Tools</div>
+            <div class="nav-item" onclick="showPage('team')">👥 Crew</div>
+            <div class="nav-item" onclick="showPage('mine')">⚒️ Mine</div>
+        </div>
+    </div>
+
+    <script>
+        // ========== LOGIN SYSTEM ==========
+        
+        // Get referral from URL
+        function getReferralFromUrl() {
+            let url = window.location.href;
+            let match = url.match(/ref=(\d+)/);
+            return match ? match[1] : null;
+        }
+        
+        // Show signup form
+        window.showSignup = function() {
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('signupForm').style.display = 'block';
+        };
+        
+        // Show login form
+        window.showLogin = function() {
+            document.getElementById('loginForm').style.display = 'block';
+            document.getElementById('signupForm').style.display = 'none';
+        };
+        
+        // Signup function
+        window.signup = function() {
+            let name = document.getElementById('signupName').value.trim();
+            let phone = document.getElementById('signupPhone').value.trim();
+            let password = document.getElementById('signupPassword').value;
+            let confirm = document.getElementById('signupConfirm').value;
+            
+            if(!name || !phone || !password || !confirm) {
+                alert('Please fill all fields');
+                return;
+            }
+            
+            if(password !== confirm) {
+                alert('Passwords do not match');
+                return;
+            }
+            
+            let users = JSON.parse(localStorage.getItem('users') || '{}');
+            
+            if(users[phone]) {
+                alert('Phone number already registered!');
+                return;
+            }
+            
+            // Check if referred
+            let referredBy = getReferralFromUrl();
+            
+            users[phone] = {
+                name: name,
+                password: password,
+                balance: 10.30,
+                investments: [],
+                referrals: [],
+                commission: 0,
+                referredBy: referredBy,
+                joined: new Date().toLocaleString(),
+                lastSpin: 0
+            };
+            
+            // Add to referrer's list
+            if(referredBy && users[referredBy]) {
+                if(!users[referredBy].referrals) {
+                    users[referredBy].referrals = [];
+                }
+                users[referredBy].referrals.push({
+                    phone: phone,
+                    name: name,
+                    date: new Date().toLocaleString(),
+                    invested: 0
+                });
+            }
+            
+            localStorage.setItem('users', JSON.stringify(users));
+            localStorage.setItem('currentUser', phone);
+            
+            alert('⛏️ Welcome to the mine! GHS 10.30 bonus added!');
+            
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('mainSite').style.display = 'block';
+            
+            document.getElementById('userPhoneDisplay').innerHTML = phone;
+            document.getElementById('userNameDisplay').innerHTML = name;
+            document.getElementById('profileName').innerHTML = name;
+            document.getElementById('profilePhone').innerHTML = phone;
+            document.getElementById('balance').innerHTML = 'GHS 10.30';
+            
+            updateWheelButton();
+        };
+        
+        // Login function
+        window.login = function() {
+            let phone = document.getElementById('loginPhone').value.trim();
+            let password = document.getElementById('loginPassword').value;
+            
+            if(!phone || !password) {
+                alert('Please enter phone and password');
+                return;
+            }
+            
+            let users = JSON.parse(localStorage.getItem('users') || '{}');
+            
+            if(!users[phone]) {
+                alert('Miner not found! Please sign up.');
+                return;
+            }
+            
+            if(users[phone].password !== password) {
+                alert('Wrong password!');
+                return;
+            }
+            
+            localStorage.setItem('currentUser', phone);
+            
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('mainSite').style.display = 'block';
+            
+            document.getElementById('userPhoneDisplay').innerHTML = phone;
+            document.getElementById('userNameDisplay').innerHTML = users[phone].name;
+            document.getElementById('profileName').innerHTML = users[phone].name;
+            document.getElementById('profilePhone').innerHTML = phone;
+            document.getElementById('balance').innerHTML = 'GHS ' + users[phone].balance.toFixed(2);
+            
+            updateWheelButton();
+        };
+        
+        // Logout
+        window.logout = function() {
+            localStorage.removeItem('currentUser');
+            document.getElementById('mainSite').style.display = 'none';
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('loginForm').style.display = 'block';
+            document.getElementById('signupForm').style.display = 'none';
+        };
+        
+        // Check login on load
+        window.onload = function() {
+            let currentUser = localStorage.getItem('currentUser');
+            if(currentUser) {
+                let users = JSON.parse(localStorage.getItem('users') || '{}');
+                let user = users[currentUser];
+                
+                if(user) {
+                    document.getElementById('loginPage').style.display = 'none';
+                    document.getElementById('mainSite').style.display = 'block';
+                    document.getElementById('userPhoneDisplay').innerHTML = currentUser;
+                    document.getElementById('userNameDisplay').innerHTML = user.name;
+                    document.getElementById('profileName').innerHTML = user.name;
+                    document.getElementById('profilePhone').innerHTML = currentUser;
+                    document.getElementById('balance').innerHTML = 'GHS ' + user.balance.toFixed(2);
+                    
+                    updateWheelButton();
+                }
+            }
+        };
+        
+        // ========== APP FUNCTIONS ==========
+        
+        // Show page
+        window.showPage = function(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+            document.getElementById(pageId).style.display = 'block';
+            
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if(pageId === 'mine') {
+                updateWheelButton();
+            }
+        };
+        
+        // Select network
+        window.selectNetwork = function(network) {
+            let currentUser = localStorage.getItem('currentUser');
+            let users = JSON.parse(localStorage.getItem('users') || '{}');
+            if(users[currentUser]) {
+                users[currentUser].selectedNetwork = network;
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+            alert('⛏️ Payment network changed to: ' + network);
+        };
+        
+        // Deposit
+        window.deposit = function() {
+            let currentUser = localStorage.getItem('currentUser');
+            let users = JSON.parse(localStorage.getItem('users') || '{}');
+            let user = users[currentUser];
+            let network = user?.selectedNetwork || 'MTN';
+            
+            let message = `📤 DEPOSIT INSTRUCTIONS\n\n`;
+            message += `1️⃣ Send payment via ${network}\n`;
+            message += `2️⃣ Number: 0592902736\n`;
+            message += `3️⃣ Name: Samuel Offul Abakah\n\n`;
+            message += `✅ After sending, your wallet will be credited.`;
+            
+            alert(message);
+        };
+        
+        // Buy product
+        window.buyProduct = function(name, price, daily) {
+            let currentUser = localStorage.getItem('currentUser');
+            if(!currentUser) {
+                alert('Please login first');
+                return;
+            }
+            
+            let users = JSON.parse(localStorage.getItem('users') || '{}');
+            let user = users[currentUser];
+            
+            if(user.balance >= price) {
+                user.balance -= price;
+                
+                if(!user.investments) user.investments = [];
+                user.investments.push({
+                    name: name,
+                    amount: price,
+                    dailyReturn: daily,
+                    date: new Date().toLocaleString()
+                });
+                
+                // Give commission to referrer (5%)
+                if(user.referredBy && users[user.referredBy]) {
+                    let commission = price * 0.05;
+                    users[user.referredBy].balance += commission;
+                    users[user.referredBy].commission = (users[user.referredBy].commission || 0) + commission;
+                    
+                    // Update referral record
+                    if(users[user.referredBy].referrals) {
+                        let referral = users[user.referredBy].referrals.find(r => r.phone === currentUser);
+                        if(referral) {
+                            referral.invested = (referral.invested || 0) + price;
+                        }
+                    }
+                }
+                
+                localStorage.setItem('users', JSON.stringify(users));
+                document.getElementById('balance').innerHTML = 'GHS ' + user.balance.toFixed(2);
+                alert('⛏️ Purchased ' + name + '! Daily returns: GHS ' + daily);
+            } else {
+                alert('⛏️ Insufficient mining funds!');
+            }
+        };
+        
+        // Invite friend
+        window.inviteFriend = function() {
+            let phone = localStorage.getItem('currentUser') || '0592902736';
+            let link = window.location.href.split('?')[0] + '?ref=' + phone;
+            
+            prompt("📋 YOUR REFERRAL LINK (COPY THIS):", link);
+            
+            alert("✅ Share this link with friends!\n\nWhen they sign up using this link, you get 5% commission on everything they invest!");
+        };
+        
+        // ========== LUCKY WHEEL FUNCTION ==========
+        
+        // Update wheel button state
+        function updateWheelButton() {
+            let currentUser = localStorage.getItem('currentUser');
+            if(!currentUser) return;
+            
+            let users = JSON.parse(localStorage.getItem('users') || '{}');
+            let user = users[currentUser];
+            if(!user) return;
+            
+            let lastSpin = user.lastSpin || 0;
+            let now = new Date().getTime();
+            let timeLeft = 24 * 60 * 60 * 1000 - (now - lastSpin);
+            
+            let wheelBtn = document.getElementById('spinWheelBtn');
+            let timerDiv = document.getElementById('wheelTimer');
+            
+            if(timeLeft > 0 && lastSpin > 0) {
+                // Can't spin yet
+                wheelBtn.disabled = true;
+                wheelBtn.style.background = '#ccc';
+                
+                // Calculate time remaining
+                let hoursLeft = Math.floor(timeLeft / (60 * 60 * 1000));
+                let minutesLeft = Math.floor((timeLeft % (60 * 60 * 1000)) / (60 * 1000));
+                
+                timerDiv.innerHTML = `⏳ Next spin in: ${hoursLeft}h ${minutesLeft}m`;
+                
+                // Update timer every minute
+                setTimeout(updateWheelButton, 60000);
+            } else {
+                // Can spin
+                wheelBtn.disabled = false;
+                wheelBtn.style.background = 'linear-gradient(135deg, #f39c12, #e67e22)';
+                timerDiv.innerHTML = '🎰 Ready to spin!';
+            }
+        }
+        
+        // Spin wheel function
+        window.spinWheel = function() {
+            let currentUser = localStorage.getItem('currentUser');
+            if(!currentUser) {
+                alert('Please login first');
+                return;
+            }
+            
+            let users = JSON.parse(localStorage.getItem('users') || '{}');
+            let user = users[currentUser];
+            
+            if(!user) return;
+            
+            let lastSpin = user.lastSpin || 0;
+            let now = new Date().getTime();
+            
+            // Check if 24 hours have passed
+            if(lastSpin > 0 && (now - lastSpin) < 24 * 60 * 60 * 1000) {
+                let timeLeft = 24 * 60 * 60 * 1000 - (now - lastSpin);
+                let hoursLeft = Math.floor(timeLeft / (60 * 60 * 1000));
+                let minutesLeft = Math.floor((timeLeft % (60 * 60 * 1000)) / (60 * 1000));
+                
+                alert(`⏳ Please wait ${hoursLeft}h ${minutesLeft}m before spinning again!`);
+                return;
+            }
+            
+            // Spin animation
+            let wheelBtn = document.getElementById('spinWheelBtn');
+            wheelBtn.disabled = true;
+            wheelBtn.innerHTML = '🎡 SPINNING...';
+            
+            setTimeout(() => {
+                // Add GHS 0.50 to balance
+                user.balance += 0.50;
+                user.lastSpin = now;
+                
+                localStorage.setItem('users', JSON.stringify(users));
+                document.getElementById('balance').innerHTML = 'GHS ' + user.balance.toFixed(2);
+                
+                wheelBtn.innerHTML = '🎰 SPIN WHEEL';
+                alert('🎉 Congratulations! You won GHS 0.50!\n\nCome back tomorrow for another spin!');
+                
+                updateWheelButton();
+            }, 2000);
+        };
+        
+        // Profile functions
+        window.showProfile = function() {
+            let currentUser = localStorage.getItem('currentUser');
+            let users = JSON.parse(localStorage.getItem('users') || '{}');
+            let user = users[currentUser];
+            
+            let message = `👤 Name: ${user.name}\n`;
+            message += `📞 Phone: ${currentUser}\n`;
+            message += `💰 Balance: GHS ${user.balance.toFixed(2)}\n`;
+            message += `⛏️ Tools: ${user.investments ? user.investments.length : 0}`;
+            
+            alert('⛏️ MINER PROFILE\n\n' + message);
+        };
+        
+        window.showEarnings = function() {
+            let currentUser = localStorage.getItem('currentUser');
+            let users = JSON.parse(localStorage.getItem('users') || '{}');
+            let user = users[currentUser];
+            
+            let totalInvested = user.investments?.reduce((sum, inv) => sum + inv.amount, 0) || 0;
+            
+            let message = `💰 Total Invested: GHS ${totalInvested.toFixed(2)}\n`;
+            message += `💵 Current Balance: GHS ${user.balance.toFixed(2)}\n`;
+            message += `👥 Commission: GHS ${(user.commission || 0).toFixed(2)}`;
+            
+            alert('💰 MINING EARNINGS\n\n' + message);
+        };
+        
+        window.showBankDetails = function() {
+            let currentUser = localStorage.getItem('currentUser');
+            let users = JSON.parse(localStorage.getItem('users') || '{}');
+            let user = users[currentUser];
+            let network = user?.selectedNetwork || 'MTN';
+            
+            let message = `💳 Mobile Money: ${network}\n`;
+            message += `📞 Number: 0592902736\n`;
+            message += `👤 Name: Samuel Offul Abakah\n\n`;
+            message += `💰 Send payments here to add to your wallet.`;
+            
+            alert('💳 PAYMENT DETAILS\n\n' + message);
+        };
+        
+        window.showReferrals = function() {
+            let currentUser = localStorage.getItem('currentUser');
+            let users = JSON.parse(localStorage.getItem('users') || '{}');
+            let user = users[currentUser];
+            
+            if(user.referrals && user.referrals.length > 0) {
+                let list = 'YOUR REFERRALS:\n\n';
+                user.referrals.forEach(r => {
+                    list += `👤 ${r.name} (${r.phone})\n`;
+                    list += `   Invested: GHS ${r.invested || 0}\n`;
+                    list += `   Commission: GHS ${((r.invested || 0) * 0.05).toFixed(2)}\n\n`;
+                });
+                alert('👥 REFERRALS\n\n' + list);
+            } else {
+                alert('You have no referrals yet.\n\nShare your referral link to earn 5% commission!');
+            }
+        };
+        
+        window.contactSupport = function() {
+            alert('⛏️ MINE SUPPORT\n\nCall/WhatsApp: 0592902736\nAsk for Samuel Offul Abakah');
+        };
+    </script>
+</body>
+</html>

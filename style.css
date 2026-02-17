@@ -1,0 +1,613 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background: #1a1a1a;
+    padding-bottom: 70px;
+}
+
+/* Login Page */
+.login-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login-box {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo-image {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #1e3c72;
+    margin-bottom: 10px;
+}
+
+.logo h1 {
+    color: #1e3c72;
+    margin: 10px 0 5px;
+    font-size: 28px;
+}
+
+.logo p {
+    color: #666;
+    font-size: 14px;
+}
+
+.login-box h2 {
+    color: #333;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    color: #555;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.login-input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+
+.login-input:focus {
+    border-color: #1e3c72;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(30,60,114,0.1);
+}
+
+.login-btn {
+    width: 100%;
+    padding: 16px;
+    background: #1e3c72;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.3s;
+}
+
+.login-btn:hover {
+    background: #2a5298;
+    transform: translateY(-2px);
+}
+
+.switch-text {
+    text-align: center;
+    margin-top: 25px;
+    color: #666;
+}
+
+.switch-text span {
+    color: #1e3c72;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* Mining Header */
+.mining-header {
+    background-size: cover;
+    background-position: center;
+    color: white;
+    position: relative;
+}
+
+.mining-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+}
+
+.top-bar {
+    background: transparent;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.credit {
+    color: #ffd700;
+}
+
+.header-content {
+    position: relative;
+    z-index: 2;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.header-content h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.header-content p {
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+/* Content */
+.content {
+    padding: 15px;
+    background: #f5f7fa;
+    min-height: calc(100vh - 300px);
+    border-radius: 20px 20px 0 0;
+    margin-top: -20px;
+    position: relative;
+    z-index: 3;
+}
+
+/* Pages */
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.page-title {
+    color: #1e3c72;
+    margin-bottom: 20px;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pickaxe {
+    font-size: 28px;
+}
+
+/* Wallet Card */
+.wallet-card {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 5px 15px rgba(30,60,114,0.3);
+}
+
+.wallet-label {
+    font-size: 14px;
+    opacity: 0.9;
+    margin-bottom: 10px;
+}
+
+.wallet-balance {
+    font-size: 16px;
+}
+
+.amount {
+    font-size: 32px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* Network Buttons */
+.network-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.network-btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.network-btn.mtn { background: #ffcc00; color: black; }
+.network-btn.telecel { background: #ed1c24; }
+.network-btn.airtel { background: #ff6600; }
+
+/* Internship */
+.internship {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border-left: 4px solid #1e3c72;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.date {
+    font-size: 13px;
+    color: #666;
+    margin-top: 5px;
+    font-weight: normal;
+}
+
+/* Earnings */
+.earnings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #1e3c72;
+    font-weight: bold;
+    margin: 20px 0 10px;
+    font-size: 18px;
+}
+
+.invite {
+    color: #1e3c72;
+    font-size: 14px;
+    cursor: pointer;
+    background: rgba(30,60,114,0.1);
+    padding: 5px 10px;
+    border-radius: 20px;
+}
+
+.earnings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.earning-item {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 14px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.earning-item .value {
+    color: #1e3c72;
+    font-weight: bold;
+    font-size: 18px;
+    margin-top: 5px;
+}
+
+/* Team Income */
+.team-income {
+    background: white;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.income-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.income-row:last-child {
+    border-bottom: none;
+}
+
+.income-row.total {
+    font-weight: bold;
+    color: #1e3c72;
+    font-size: 16px;
+}
+
+.security-deposit {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-weight: bold;
+}
+
+.lock-icon {
+    font-size: 20px;
+}
+
+/* Products Grid */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(30,60,114,0.2);
+}
+
+.product-image {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.product-card h3 {
+    padding: 12px 10px 5px;
+    color: #333;
+    font-size: 16px;
+}
+
+.product-card .price {
+    color: #1e3c72;
+    font-weight: bold;
+    font-size: 18px;
+    padding: 0 10px;
+}
+
+.daily-return {
+    color: #28a745;
+    font-size: 13px;
+    padding: 5px 10px;
+}
+
+.duration {
+    color: #666;
+    font-size: 11px;
+    padding: 0 10px 10px;
+}
+
+.invest-btn {
+    width: 100%;
+    background: #1e3c72;
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Info text */
+.info-text {
+    color: #1e3c72;
+    text-align: center;
+    margin-bottom: 15px;
+    font-weight: bold;
+    background: rgba(30,60,114,0.1);
+    padding: 10px;
+    border-radius: 10px;
+}
+
+/* Team Page */
+.mining-team-header {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.team-banner {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.team-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.stat-card .stat-value {
+    color: #1e3c72;
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.referral-section {
+    background: white;
+    border-radius: 15px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.referral-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.referral-section h3 {
+    color: #1e3c72;
+    margin-bottom: 5px;
+}
+
+.referral-section p {
+    color: #666;
+    font-size: 13px;
+}
+
+.arrow {
+    margin-left: auto;
+    font-size: 20px;
+    color: #1e3c72;
+}
+
+/* Task Page */
+.task-card {
+    background: white;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    overflow: hidden;
+    display: flex;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.task-image {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+}
+
+.task-info {
+    flex: 1;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.task-info h3 {
+    color: #333;
+    font-size: 16px;
+}
+
+.task-info p {
+    color: #28a745;
+    font-weight: bold;
+}
+
+.task-info button {
+    background: #1e3c72;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    align-self: flex-start;
+    cursor: pointer;
+}
+
+/* Mine Page (Profile) */
+.profile-header {
+    text-align: center;
+    padding: 20px;
+    background: white;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.profile-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #1e3c72;
+    margin-bottom: 10px;
+}
+
+.profile-header h2 {
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.profile-header p {
+    color: #666;
+}
+
+.menu-item {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    border-top: 1px solid #e0e0e0;
+    z-index: 100;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 12px;
+    color: #999;
+    cursor: pointer;
+    padding: 5px 0;
+    width: 20%;
+}
+
+.nav-item.active {
+    color: #1e3c72;
+    font-weight: bold;
+}
